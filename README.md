@@ -1,4 +1,4 @@
-# Frogger (Java Swing)
+# Frogger
 
 Ein einfaches, klassisches Arcade-Spiel nach dem Vorbild von *Frogger*, umgesetzt in Java mit `javax.swing` und `java.awt`.
 
@@ -35,9 +35,9 @@ Du kannst den Frosch wahlweise mit den **Pfeiltasten** oder mit **WASD** steuern
 
 1. Stelle sicher, dass das **Java Development Kit (JDK)** installiert ist (z. B. Java 17 oder neuer).
 2. Lege die benötigten Bilddateien (`frog.png`, `baum.png`, `rip.png` und optional `car.png`) in das Hauptverzeichnis des Projekts.
-3. Kompiliere und starte das Spiel über das Terminal oder deine IDE (z. B. IntelliJ IDEA / Eclipse):
+3. Kompiliere und starte das Spiel über das Terminal oder deine IDE:
 
 ```bash
-javac *.java
-java Main
+javac -d out src/*.java
+java -cp out Main
 ```
