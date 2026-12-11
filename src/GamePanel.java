@@ -1,52 +1,39 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionAdapter;
-
 
 public class GamePanel extends JPanel {
     Frosch f;
     Map m;
     Baum[] b;
+    Car[] cars;
 
-    int mouseX, mouseY;
     int screenW, screenH;
 
-    boolean onBaum;
-    int counter;
-
     public GamePanel() {
-        setSize(Toolkit.getDefaultToolkit().getScreenSize());
         screenW = Toolkit.getDefaultToolkit().getScreenSize().width;
         screenH = Toolkit.getDefaultToolkit().getScreenSize().height;
+        setSize(screenW, screenH);
 
-        f = new Frosch(500, 500, 50, 50, 30);
         m = new Map();
+        f = new Frosch(screenW / 2 - 25, (int) (screenH * 0.8), 50, 50, 40);
+
         b = new Baum[3];
-        b[0] = new Baum(100,4*screenH/10,100);
-        b[1] = new Baum(500,2,200);
-        b[2] = new Baum(800,3,300);
+        b[0] = new Baum(100, 4 * screenH / 10, 220, 3);
+        b[1] = new Baum(500, 5 * screenH / 10, 250, -4);
+        b[2] = new Baum(800, 6 * screenH / 10, 200, 2);
+
+        cars = new Car[4];
+        cars[0] = new Car(100, screenH / 10 + 10, 100, 5);
+        cars[1] = new Car(600, screenH / 10 + 10, 100, 5);
+        cars[2] = new Car(300, 2 * screenH / 10 + 10, 120, -6);
+        cars[3] = new Car(900, 2 * screenH / 10 + 10, 120, -6);
 
         addKeyListener(f);
         setFocusable(true);
         requestFocus();
 
-        addMouseMotionListener(new MouseMotionAdapter() {
-            @Override
-            public void mouseMoved(MouseEvent e) {
-                mouseX = e.getX();
-                mouseY = e.getY();
-            }
-        });
-
-        onBaum = false;
-
-
-
-
         Timer timer = new Timer(16, e -> repaint());
         timer.start();
-
     }
 
     @Override
@@ -55,31 +42,31 @@ public class GamePanel extends JPanel {
 
         m.draw(g);
 
-        for(int i = 0; i < b.length; i++){
-            b[i].draw(g,this);
-        }
+        boolean onBaum = false;
+        f.setSpeed(0);
 
-        f.draw(g,this);
-
-
-
-
-        if ((f.getY() + f.getH() / 2 > 4 * screenH / 10 && f.getY() + f.getH() / 2 < 7 * screenH / 10)){
-
-            if (onBaum) {
-                f.rips.add(new Rip(f.getX(), f.getY()));
-                f.setX(500);
-                f.setY(500);
+        for (Baum baum : b) {
+            baum.draw(g, this);
+            if (f.getBounds().intersects(baum.getBounds())) {
+                onBaum = true;
+                f.setSpeed(baum.getSpeed());
             }
-
-
         }
 
+        for (Car car : cars) {
+            car.draw(g, this);
+            if (f.getBounds().intersects(car.getBounds())) {
+                f.die();
+            }
+        }
 
+        f.draw(g, this);
 
-
-
-
+        int frogMidY = f.getCenterY();
+        if (frogMidY > 4 * screenH / 10 && frogMidY < 7 * screenH / 10) {
+            if (!onBaum) {
+                f.die();
+            }
+        }
     }
-
 }
