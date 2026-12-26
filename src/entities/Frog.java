@@ -117,7 +117,7 @@ public class Frog implements KeyListener {
     public void holdFrogIn() {
         if (x > screenW - w) x = screenW - w;
         if (x < 0) x = 0;
-        if (y > screenH - 2 * h) y = screenH - 2 * h;
+        if (y > screenH - 3 * h) y = screenH - 3 * h;
     }
 
     public boolean nextLevel() {
