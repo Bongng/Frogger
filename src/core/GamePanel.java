@@ -1,8 +1,15 @@
+package core;
+
+import entities.Baum;
+import entities.Car;
+import entities.Frog;
+import world.Map;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class GamePanel extends JPanel {
-    Frosch f;
+    Frog f;
     Map m;
     Baum[] b;
     Car[] cars;
@@ -15,7 +22,7 @@ public class GamePanel extends JPanel {
         setSize(screenW, screenH);
 
         m = new Map();
-        f = new Frosch(screenW / 2 - 25, (int) (screenH * 0.8), 50, 50, 40);
+        f = new Frog(screenW / 2 - 25, (int) (screenH * 0.72), 50, 50, 40);
 
         b = new Baum[3];
         b[0] = new Baum(100, 4 * screenH / 10, 220, 3);
@@ -32,35 +39,33 @@ public class GamePanel extends JPanel {
         setFocusable(true);
         requestFocus();
 
-        Timer timer = new Timer(16, e -> repaint());
+        Timer timer = new Timer(16, e -> {
+            updateGame();
+            repaint();
+        });
         timer.start();
     }
 
-    @Override
-    public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
-        m.draw(g);
-
+    private void updateGame() {
         boolean onBaum = false;
         f.setSpeed(0);
 
         for (Baum baum : b) {
-            baum.draw(g, this);
-            if (f.getBounds().intersects(baum.getBounds())) {
+            baum.update();
+            if (baum.getBounds().contains(f.getCenterX(), f.getCenterY())) {
                 onBaum = true;
                 f.setSpeed(baum.getSpeed());
             }
         }
 
         for (Car car : cars) {
-            car.draw(g, this);
+            car.update();
             if (f.getBounds().intersects(car.getBounds())) {
                 f.die();
             }
         }
 
-        f.draw(g, this);
+        f.update();
 
         int frogMidY = f.getCenterY();
         if (frogMidY > 4 * screenH / 10 && frogMidY < 7 * screenH / 10) {
@@ -68,5 +73,14 @@ public class GamePanel extends JPanel {
                 f.die();
             }
         }
+    }
+
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        m.draw(g);
+        for (Baum baum : b) baum.draw(g, this);
+        for (Car car : cars) car.draw(g, this);
+        f.draw(g, this);
     }
 }

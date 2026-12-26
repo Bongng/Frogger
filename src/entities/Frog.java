@@ -1,10 +1,12 @@
+package entities;
+
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.ImageObserver;
 import java.util.ArrayList;
 
-public class Frosch implements KeyListener {
+public class Frog implements KeyListener {
     int x, y, w, h;
     int startX, startY;
     Image img;
@@ -14,22 +16,20 @@ public class Frosch implements KeyListener {
     ArrayList<Rip> rips;
     int speed2;
 
-    public Frosch(int x, int y, int w, int h, int speed) {
+    public Frog(int x, int y, int w, int h, int speed) {
         this.x = x;
         this.y = y;
         this.startX = x;
         this.startY = y;
         this.w = w;
         this.h = h;
-        img = Toolkit.getDefaultToolkit().getImage("frog.png");
+        this.img = Toolkit.getDefaultToolkit().getImage("resources/images/frog.png");
         this.speed = speed;
         up = true;
         screenW = Toolkit.getDefaultToolkit().getScreenSize().width;
         screenH = Toolkit.getDefaultToolkit().getScreenSize().height;
         rips = new ArrayList<>();
         speed2 = 0;
-
-        rips.add(new Rip(-10000,-10000));
     }
 
     public void draw(Graphics g, ImageObserver obs) {
@@ -54,15 +54,38 @@ public class Frosch implements KeyListener {
             g2.drawImage(img, x, y, w, h, obs);
             g2.rotate(Math.toRadians(-90), x + w / 2.0, y + h / 2.0);
         }
+    }
 
+    public void update() {
+        rips.removeIf(Rip::isExpired);
         holdFrogIn();
+        move();
+    }
 
-        // Wenn oben angekommen, wieder unten am Start spawnen
-        if (nextLevel()) {
+    public void moveUp() {
+        // Wenn der Frosch schon ganz oben ist (y == 0),
+        // dann wird er erst beim nächsten Klick nach oben zurückgesetzt
+        if (y <= 0) {
             resetPosition();
+            return;
         }
 
-        move();
+        y -= speed;
+        // Verhindert, dass er in einem Sprung über die 0 hinausschießt
+        if (y < 0) {
+            y = 0;
+        }
+
+        up = true;
+        down = left = right = false;
+    }
+
+    public void holdFrogIn() {
+        if (x > screenW - w) x = screenW - w;
+        if (x < 0) x = 0;
+        if (y > screenH - 3 * h) y = screenH - 3 * h;
+        // Oben festhalten, falls irgendwas anderes y unter 0 schiebt
+        if (y < 0) y = 0;
     }
 
     public void resetPosition() {
@@ -88,11 +111,6 @@ public class Frosch implements KeyListener {
         right = true; left = up = down = false;
     }
 
-    public void moveUp() {
-        y -= speed;
-        up = true; down = left = right = false;
-    }
-
     public void moveDown() {
         y += speed;
         down = true; up = left = right = false;
@@ -113,12 +131,6 @@ public class Frosch implements KeyListener {
     @Override
     public void keyTyped(KeyEvent e) {}
 
-    public void holdFrogIn() {
-        if (x > screenW - w) x = screenW - w;
-        if (x < 0) x = 0;
-        if (y > screenH - 2 * h) y = screenH - 2 * h;
-    }
-
     public boolean nextLevel() {
         return y < 0;
     }
@@ -133,6 +145,10 @@ public class Frosch implements KeyListener {
 
     public int getCenterY() {
         return y + h / 2;
+    }
+
+    public int getCenterX() {
+        return x + w / 2;
     }
 
     public Rectangle getBounds() {
