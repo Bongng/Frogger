@@ -1,3 +1,5 @@
+package entities;
+
 import java.awt.*;
 import java.awt.image.ImageObserver;
 
@@ -16,19 +18,20 @@ public class Baum {
         this.w = w;
         this.h = screenH / 10;
         this.speed = speed;
-        img = Toolkit.getDefaultToolkit().getImage("baum.png");
+        this.img = Toolkit.getDefaultToolkit().getImage("resources/images/baum.png");
     }
 
     public void draw(Graphics g, ImageObserver obs) {
         if (img.getWidth(obs) > 0) {
             g.drawImage(img, x, y, w, h, obs);
         } else {
-            g.setColor(new Color(139, 69, 19)); // Braun als Fallback
+            g.setColor(new Color(139, 69, 19));
             g.fillRect(x, y, w, h);
         }
+    }
 
-        move();
-
+    public void update() {
+        x += speed;
         if (x > screenW) {
             x = -w;
         }

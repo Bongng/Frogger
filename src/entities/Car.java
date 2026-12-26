@@ -1,3 +1,5 @@
+package entities;
+
 import java.awt.*;
 import java.awt.image.ImageObserver;
 
@@ -16,7 +18,7 @@ public class Car {
         this.w = w;
         this.h = screenH / 12;
         this.speed = speed;
-        this.img = Toolkit.getDefaultToolkit().getImage("car.png");
+        this.img = Toolkit.getDefaultToolkit().getImage("resources/images/car.png");
     }
 
     public void draw(Graphics g, ImageObserver obs) {
@@ -26,9 +28,10 @@ public class Car {
             g.setColor(Color.RED);
             g.fillRect(x, y, w, h);
         }
+    }
 
+    public void update() {
         x += speed;
-
         if (x > screenW) {
             x = -w;
         }

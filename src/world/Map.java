@@ -1,3 +1,5 @@
+package world;
+
 import java.awt.*;
 
 public class Map {
