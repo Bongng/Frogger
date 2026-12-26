@@ -57,13 +57,35 @@ public class Frog implements KeyListener {
     }
 
     public void update() {
+        rips.removeIf(Rip::isExpired);
         holdFrogIn();
+        move();
+    }
 
-        if (nextLevel()) {
+    public void moveUp() {
+        // Wenn der Frosch schon ganz oben ist (y == 0),
+        // dann wird er erst beim nächsten Klick nach oben zurückgesetzt
+        if (y <= 0) {
             resetPosition();
+            return;
         }
 
-        move();
+        y -= speed;
+        // Verhindert, dass er in einem Sprung über die 0 hinausschießt
+        if (y < 0) {
+            y = 0;
+        }
+
+        up = true;
+        down = left = right = false;
+    }
+
+    public void holdFrogIn() {
+        if (x > screenW - w) x = screenW - w;
+        if (x < 0) x = 0;
+        if (y > screenH - 3 * h) y = screenH - 3 * h;
+        // Oben festhalten, falls irgendwas anderes y unter 0 schiebt
+        if (y < 0) y = 0;
     }
 
     public void resetPosition() {
@@ -89,11 +111,6 @@ public class Frog implements KeyListener {
         right = true; left = up = down = false;
     }
 
-    public void moveUp() {
-        y -= speed;
-        up = true; down = left = right = false;
-    }
-
     public void moveDown() {
         y += speed;
         down = true; up = left = right = false;
@@ -113,12 +130,6 @@ public class Frog implements KeyListener {
 
     @Override
     public void keyTyped(KeyEvent e) {}
-
-    public void holdFrogIn() {
-        if (x > screenW - w) x = screenW - w;
-        if (x < 0) x = 0;
-        if (y > screenH - 3 * h) y = screenH - 3 * h;
-    }
 
     public boolean nextLevel() {
         return y < 0;
