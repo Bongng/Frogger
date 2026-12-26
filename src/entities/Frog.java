@@ -54,10 +54,11 @@ public class Frog implements KeyListener {
             g2.drawImage(img, x, y, w, h, obs);
             g2.rotate(Math.toRadians(-90), x + w / 2.0, y + h / 2.0);
         }
+    }
 
+    public void update() {
         holdFrogIn();
 
-        // Wenn oben angekommen, wieder unten am Start spawnen
         if (nextLevel()) {
             resetPosition();
         }
@@ -133,6 +134,10 @@ public class Frog implements KeyListener {
 
     public int getCenterY() {
         return y + h / 2;
+    }
+
+    public int getCenterX() {
+        return x + w / 2;
     }
 
     public Rectangle getBounds() {

@@ -28,9 +28,10 @@ public class Car {
             g.setColor(Color.RED);
             g.fillRect(x, y, w, h);
         }
+    }
 
+    public void update() {
         x += speed;
-
         if (x > screenW) {
             x = -w;
         }

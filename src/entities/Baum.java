@@ -25,12 +25,13 @@ public class Baum {
         if (img.getWidth(obs) > 0) {
             g.drawImage(img, x, y, w, h, obs);
         } else {
-            g.setColor(new Color(139, 69, 19)); // Braun als Fallback
+            g.setColor(new Color(139, 69, 19));
             g.fillRect(x, y, w, h);
         }
+    }
 
-        move();
-
+    public void update() {
+        x += speed;
         if (x > screenW) {
             x = -w;
         }

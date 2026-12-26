@@ -39,35 +39,33 @@ public class GamePanel extends JPanel {
         setFocusable(true);
         requestFocus();
 
-        Timer timer = new Timer(16, e -> repaint());
+        Timer timer = new Timer(16, e -> {
+            updateGame();
+            repaint();
+        });
         timer.start();
     }
 
-    @Override
-    public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
-        m.draw(g);
-
+    private void updateGame() {
         boolean onBaum = false;
         f.setSpeed(0);
 
         for (Baum baum : b) {
-            baum.draw(g, this);
-            if (f.getBounds().intersects(baum.getBounds())) {
+            baum.update();
+            if (baum.getBounds().contains(f.getCenterX(), f.getCenterY())) {
                 onBaum = true;
                 f.setSpeed(baum.getSpeed());
             }
         }
 
         for (Car car : cars) {
-            car.draw(g, this);
+            car.update();
             if (f.getBounds().intersects(car.getBounds())) {
                 f.die();
             }
         }
 
-        f.draw(g, this);
+        f.update();
 
         int frogMidY = f.getCenterY();
         if (frogMidY > 4 * screenH / 10 && frogMidY < 7 * screenH / 10) {
@@ -75,5 +73,14 @@ public class GamePanel extends JPanel {
                 f.die();
             }
         }
+    }
+
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        m.draw(g);
+        for (Baum baum : b) baum.draw(g, this);
+        for (Car car : cars) car.draw(g, this);
+        f.draw(g, this);
     }
 }
