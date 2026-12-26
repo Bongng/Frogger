@@ -9,6 +9,7 @@ public class Rip {
     int w;
     int h;
     Image img;
+    long spawnTime;
 
     public Rip(int x, int y) {
         this.x = x;
@@ -16,6 +17,11 @@ public class Rip {
         w = 50;
         h = 50;
         this.img = Toolkit.getDefaultToolkit().getImage("resources/images/rip.png");
+        this.spawnTime = System.currentTimeMillis();
+    }
+
+    public boolean isExpired() {
+        return System.currentTimeMillis() - spawnTime >= 10000;
     }
 
     public void draw(Graphics g, ImageObserver obs) {
