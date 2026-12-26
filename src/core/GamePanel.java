@@ -1,8 +1,15 @@
+package core;
+
+import entities.Baum;
+import entities.Car;
+import entities.Frog;
+import world.Map;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class GamePanel extends JPanel {
-    Frosch f;
+    Frog f;
     Map m;
     Baum[] b;
     Car[] cars;
@@ -15,7 +22,7 @@ public class GamePanel extends JPanel {
         setSize(screenW, screenH);
 
         m = new Map();
-        f = new Frosch(screenW / 2 - 25, (int) (screenH * 0.8), 50, 50, 40);
+        f = new Frog(screenW / 2 - 25, (int) (screenH * 0.8), 50, 50, 40);
 
         b = new Baum[3];
         b[0] = new Baum(100, 4 * screenH / 10, 220, 3);

@@ -1,10 +1,12 @@
+package entities;
+
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.ImageObserver;
 import java.util.ArrayList;
 
-public class Frosch implements KeyListener {
+public class Frog implements KeyListener {
     int x, y, w, h;
     int startX, startY;
     Image img;
@@ -14,22 +16,20 @@ public class Frosch implements KeyListener {
     ArrayList<Rip> rips;
     int speed2;
 
-    public Frosch(int x, int y, int w, int h, int speed) {
+    public Frog(int x, int y, int w, int h, int speed) {
         this.x = x;
         this.y = y;
         this.startX = x;
         this.startY = y;
         this.w = w;
         this.h = h;
-        img = Toolkit.getDefaultToolkit().getImage("frog.png");
+        this.img = Toolkit.getDefaultToolkit().getImage("resources/images/frog.png");
         this.speed = speed;
         up = true;
         screenW = Toolkit.getDefaultToolkit().getScreenSize().width;
         screenH = Toolkit.getDefaultToolkit().getScreenSize().height;
         rips = new ArrayList<>();
         speed2 = 0;
-
-        rips.add(new Rip(-10000,-10000));
     }
 
     public void draw(Graphics g, ImageObserver obs) {

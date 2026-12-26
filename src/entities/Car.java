@@ -1,33 +1,35 @@
+package entities;
+
 import java.awt.*;
 import java.awt.image.ImageObserver;
 
-public class Baum {
+public class Car {
     int x, y, w, h;
     int speed;
     Image img;
-    int screenW, screenH;
+    int screenW;
 
-    public Baum(int x, int y, int w, int speed) {
+    public Car(int x, int y, int w, int speed) {
         screenW = Toolkit.getDefaultToolkit().getScreenSize().width;
-        screenH = Toolkit.getDefaultToolkit().getScreenSize().height;
+        int screenH = Toolkit.getDefaultToolkit().getScreenSize().height;
 
         this.x = x;
         this.y = y;
         this.w = w;
-        this.h = screenH / 10;
+        this.h = screenH / 12;
         this.speed = speed;
-        img = Toolkit.getDefaultToolkit().getImage("baum.png");
+        this.img = Toolkit.getDefaultToolkit().getImage("resources/images/car.png");
     }
 
     public void draw(Graphics g, ImageObserver obs) {
         if (img.getWidth(obs) > 0) {
             g.drawImage(img, x, y, w, h, obs);
         } else {
-            g.setColor(new Color(139, 69, 19)); // Braun als Fallback
+            g.setColor(Color.RED);
             g.fillRect(x, y, w, h);
         }
 
-        move();
+        x += speed;
 
         if (x > screenW) {
             x = -w;
@@ -35,14 +37,6 @@ public class Baum {
         if (x < -w) {
             x = screenW;
         }
-    }
-
-    public void move() {
-        x += speed;
-    }
-
-    public int getSpeed() {
-        return speed;
     }
 
     public Rectangle getBounds() {

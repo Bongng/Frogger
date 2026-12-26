@@ -1,6 +1,6 @@
 # Frogger
 
-Ein einfaches, klassisches Arcade-Spiel nach dem Vorbild von *Frogger*, umgesetzt in Java mit `javax.swing` und `java.awt`.
+Ein einfaches, klassisches Arcade-Spiel umgesetzt in Java mit `javax.swing` und `java.awt`.
 
 ## Spielprinzip & Features
 
