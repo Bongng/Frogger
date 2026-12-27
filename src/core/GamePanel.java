@@ -13,6 +13,7 @@ public class GamePanel extends JPanel {
     Map m;
     Baum[] b;
     Car[] cars;
+    int test = 0;
 
     int screenW, screenH;
 
